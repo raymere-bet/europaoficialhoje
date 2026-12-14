@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta de Condução — Pagamento na Entrega</title>
+  <meta name="description" content="Carta de condução com pagamento na entrega. Adultos, sem burocracia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar" role="status" aria-live="polite">
+    <span class="topbar__dot" aria-hidden="true"></span>
+    <span class="topbar__label">Vagas disponíveis hoje</span>
+    <span class="topbar__date" id="today-date"></span>
+  </div>
+
+  <main class="container">
+    <section class="hero" id="hero">
+      <h1 class="hero__title">Garanta a sua carta e faça os pagamentos <span id="pular-video">apenas</span> quando receber em sua casa.</h1>
+      <p class="hero__sub">Consiga a sua carta sem risco: você só paga depois que ela chegar.</p>
+    </section>
+
+    <section class="video" id="video" aria-label="Vídeo de apresentação">
+      <div class="video-wrap">
+        <div class="video-frame">
+          <video id="vsl" src="vsl.mp4" playsinline preload="metadata"></video>
+
+          <div class="video-controls">
+            <button type="button" id="btn-mute" aria-label="Som">
+              <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M11 4.5 6.5 8.5H3v7h3.5L11 19.5z" fill="currentColor"/>
+                <path d="M15 9a4.5 4.5 0 0 1 0 6M17.8 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <svg class="icon-off is-oculto" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M11 4.5 6.5 8.5H3v7h3.5L11 19.5z" fill="currentColor"/>
+                <path d="m15.2 9.2 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+
+            <button type="button" id="btn-play" aria-label="Reproduzir">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7.5 4.5 19 12 7.5 19.5z" fill="currentColor"/>
+              </svg>
+              <svg class="icon-pause is-oculto" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="fake-progress">
+          <div class="fake-progress-fill"></div>
+        </div>
+
+        <button id="btn-acesso" class="btn-acesso bloqueado" aria-disabled="true">
+          <svg class="ico-cadeado" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <svg class="ico-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="M20 6 9 17l-5-5"/></svg>
+          <span class="btn-acesso-texto">Assista até o final para liberar</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-pagamento" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-x" aria-label="Fechar">×</button>
+      <div class="modal-topo">
+        <span class="chip-valor">15 €</span>
+        <span class="modal-topo-texto">Atendimento liberado após a confirmação</span>
+      </div>
+      <div class="abas">
+        <button class="aba ativa" data-aba="pix">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M9 4.5 13.5 9 9 13.5 4.5 9z"/><path d="M15 4.5 19.5 9 15 13.5 10.5 9z"/><path d="M9 10.5 13.5 15 9 19.5 4.5 15z"/><path d="M15 10.5 19.5 15 15 19.5 10.5 15z"/></svg>
+          Pix
+        </button>
+        <button class="aba" data-aba="iban">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10v7.5M9.5 10v7.5M14.5 10v7.5M18.5 10v7.5"/><path d="M3 21h18"/></svg>
+          Transferência IBAN (SEPA)
+        </button>
+      </div>
+      <div class="painel-pix">
+        <div class="chave">
+          <span class="chave-valor mono">69195a22-96cd-4d84-b2fb-5421faec87e1</span>
+          <button class="copiar" data-copiar="69195a22-96cd-4d84-b2fb-5421faec87e1" data-msg="Pix copiado. Pague no seu banco.">Copiar chave</button>
+        </div>
+        <ol class="passos">
+          <li>Abra o app do seu banco</li>
+          <li>Escolha Pix e cole a chave</li>
+          <li>Confirme 15 € e finalize</li>
+        </ol>
+        <div class="comprovante">
+          <label class="drop" for="comp-pix">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8.5h3l1.5-2h7l1.5 2h3v10H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <strong>Enviar comprovante</strong>
+            <span>JPG ou PNG · até 5 MB</span>
+          </label>
+          <input type="file" accept="image/*" id="comp-pix" hidden>
+          <div class="arquivo" hidden>
+            <img class="preview" alt="Comprovante selecionado">
+            <button class="trocar" type="button">Trocar arquivo</button>
+          </div>
+          <button class="verificar" type="button" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Verificar pagamento
+          </button>
+          <div class="verificando" hidden><span class="spinner"></span><span class="verif-texto">Verificando pagamento</span></div>
+        </div>
+      </div>
+      <div class="painel-iban" hidden>
+        <h3>Transferência IBAN (SEPA)</h3>
+        <div class="linha-iban"><div><span class="rotulo">Beneficiário</span><span class="valor">Daniel Raymere Barros da Silva</span></div><button class="copiar" data-copiar="Daniel Raymere Barros da Silva" data-msg="Dados copiados.">Copiar</button></div>
+        <div class="linha-iban"><div><span class="rotulo">IBAN</span><span class="valor mono">BE83 9679 7654 2715</span></div><button class="copiar" data-copiar="BE83967976542715" data-msg="IBAN copiado.">Copiar</button></div>
+        <div class="linha-iban"><div><span class="rotulo">Swift/BIC</span><span class="valor mono">TRWIBEB1XXX</span><small>Use apenas se o banco pedir.</small></div><button class="copiar" data-copiar="TRWIBEB1XXX" data-msg="IBAN copiado.">Copiar</button></div>
+        <div class="linha-iban"><div><span class="rotulo">Valor</span><span class="valor">15,00 €</span></div><button class="copiar" data-copiar="15,00 €" data-msg="Valor copiado.">Copiar</button></div>
+        <p class="linha-banco">Wise · Rue du Trône 100, 3rd floor, Brussels, 1050, Belgium</p>
+        <img src="instrucoes-iban.jpg" alt="Passo a passo para enviar 15 euros por transferência SEPA" loading="lazy">
+        <p class="legenda">Passo a passo para enviar por transferência.</p>
+        <img src="iban.jpg" alt="Dados da conta para transferência" loading="lazy">
+        <p class="legenda">Dados da conta para conferência manual.</p>
+        <div class="comprovante">
+          <label class="drop" for="comp-iban">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8.5h3l1.5-2h7l1.5 2h3v10H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <strong>Enviar comprovante</strong>
+            <span>JPG ou PNG · até 5 MB</span>
+          </label>
+          <input type="file" accept="image/*" id="comp-iban" hidden>
+          <div class="arquivo" hidden>
+            <img class="preview" alt="Comprovante selecionado">
+            <button class="trocar" type="button">Trocar arquivo</button>
+          </div>
+          <button class="verificar" type="button" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Verificar pagamento
+          </button>
+          <div class="verificando" hidden><span class="spinner"></span><span class="verif-texto">Verificando pagamento</span></div>
+        </div>
+      </div>
+      <!-- campo de comprovante entra aqui no futuro -->
+    </div>
+  </div>
+  <div id="prova" class="prova" hidden>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span id="prova-texto"></span>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
